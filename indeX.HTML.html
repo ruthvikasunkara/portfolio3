@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> MY PORTPortfolio</title>
+  <link rel="icon" href="ruthvika.png">
+  <link rel="stylesheet" href="style.css" />
+<style>
+  /* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background-color:white ;
+  line-height: 1.6;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== Header / Navbar ===== */
+.header {
+  position: sticky;
+  top: 0;
+  background: #222;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  color:cyan;
+  font-size: 1.5rem;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav {
+  /* nav styles */
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-list a:hover {
+  color:white;
+}
+.nav-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ===== Hero / Home ===== */
+.section {
+  padding: 4rem 0;
+}
+
+.hero {
+  background-color: darkcyan;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-image img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid white;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.highlight {
+  color: white;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  color: white;
+}
+
+/* ===== About ===== */
+.about p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  text-align: center;
+}
+.education p{
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.8;
+  text-align: center;
+
+}
+
+/* ===== Skills ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.skill-item {
+  background: #00bcd4;
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.skill-item:hover {
+  transform: translateY(-5px);
+  background: black;
+}
+
+/* ===== Projects ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 1rem;
+}
+
+.project-info h3 {
+  margin-bottom: 0.5rem;
+  color: #222;
+}
+
+.project-info p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Contact ===== */
+.contact p {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  background:black;
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.contact-item:hover {
+  background:black;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* ===== Responsive Styles ===== */
+@media (max-width: 768px) {
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #222;
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  #nav-toggle:checked + .hamburger + .nav .nav-list {
+    max-height: 300px;
+  }
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+  .hero-text p {
+    font-size: 1rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo">YourName</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero section">
+    <div class="container hero-container">
+      <div class="hero-image">
+        <img src="ruthvika.png" alt="Profile Picture">
+      </div>
+      <div class="hero-text">
+        <h1>Hi, I’m <span class="highlight">Sunkara Ruthvika</span></h1>
+        <p> full stack Web Developer  • Problem Solver </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>
+        I build responsive and modern websites using best practices in HTML, CSS. I am passionate about design, clean code, and user experience. I constantly learn new technologies to improve my skillset and deliver great work.
+        </p>
+    </div>
+  </section>
+  <section id="education" class="education section">
+    <div class="container">
+      <h2>EDUCATION :</h2>
+      <P>
+        I completed my schooling in viswabharathi english medium high school at gudivada and intermediate in naryana junior college at vijayawada.now pursuing my btech 3rd year(CSE-AI)in saveetha school of engineering at chennai.
+      </P>
+    </div>  
+  </section>
+  <section>
+    <section id="hobbies" class=" hobbies section">
+      <div class="container">
+        <h2>hobbies :</h2>
+        <ul>
+          <li> reading books</li>
+          <li> drawing</li>
+          <li> singing</li>
+          <li> designing</li>
+
+        </ul>
+      </div>
+
+    </section>
+
+  <section id="skills" class="skills section">
+    <div class="container">
+      <h2>Skills :</h2>
+      <br>
+      <div class="skills-grid">
+        <div class="skill-item">HTML5</div>
+        <div class="skill-item">CSS3</div>
+        <div class="skill-item">Flexbox & Grid</div>
+        <div class="skill-item">Responsive Design</div>
+        <div class="skill-item">Animations / Transitions</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects section">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="project 1.png" alt="Project One">
+          <div class="project-info">
+            <h3>Project One</h3>
+            <p>ChatBot using AI Model. Chatbots have become integral to modern digital interactions, streamlining customer support, automating responses, and enhancing user ...</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project2.png" alt="Project Two">
+          <div class="project-info">
+            <h3>Project Two</h3>
+            <p>Stock prediction is an AI project that uses machine learning algorithms to forecast the future price movement of stocks. This project involves collecting ....</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="project3.png" alt="Project Three">
+          <div class="project-info">
+            <h3>Project Three</h3>
+            <p>The Spam Email Detector is one of the earliest and most practical AI applications. This project involves training a machine learning model to classify emails as ...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact section">
+    <div class="container">
+      <h2>Contact Me :</h2>
+      <p>If you want to collaborate or just say hi, drop me a message!
+        <br>
+        <br>
+        <br>
+        contact no:7670994118
+          <br>
+          Address: sita medows,badangipet hyderabad 521306.
+           
+        </p>
+      <div class="contact-links">
+        <a href="mailto:sunkararuthvika@gmail.com" class="contact-item">Email</a>
+        <a href="https://linkedin.com/in/ruthvikasunkara" target="_blank" class="contact-item">LinkedIn</a>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 sunkara Ruthvika. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
